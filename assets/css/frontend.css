@@ -1,0 +1,166 @@
+/*
+ * ExZalted Freight Tracking frontend styles.
+ * The theme color comes from Freight Tracking > Settings and is injected as inline custom properties:
+ *   --consignly-accent, --consignly-accent-contrast, --consignly-accent-soft
+ * Logical properties are used throughout so right-to-left languages work automatically.
+ */
+.consignly {
+	--consignly-accent: #1d4ed8;
+	--consignly-accent-contrast: #ffffff;
+	--consignly-accent-soft: rgba(29, 78, 216, 0.08);
+	--consignly-border: #d0d5dd;
+	--consignly-muted: #667085;
+	--consignly-radius: 6px;
+	max-width: 100%;
+	box-sizing: border-box;
+}
+.consignly *, .consignly *::before, .consignly *::after { box-sizing: border-box; }
+.consignly [hidden] { display: none !important; }
+
+/* Fields and layout */
+.consignly-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0 1rem; }
+.consignly-w-full { grid-column: span 6; }
+.consignly-w-half { grid-column: span 3; }
+.consignly-w-third { grid-column: span 2; }
+@media (max-width: 600px) {
+	.consignly-w-half, .consignly-w-third { grid-column: span 6; }
+}
+.consignly-field { margin-block-end: 1rem; }
+.consignly-field > label:not(.consignly-check) { display: block; font-weight: 600; margin-block-end: .25rem; }
+.consignly-help { margin: .25rem 0 0; font-size: .85em; color: var(--consignly-muted); }
+.consignly-content { margin: 0; }
+
+.consignly input[type="text"],
+.consignly input[type="email"],
+.consignly input[type="tel"],
+.consignly input[type="url"],
+.consignly input[type="password"],
+.consignly input[type="search"],
+.consignly input[type="number"],
+.consignly input[type="date"],
+.consignly select,
+.consignly textarea {
+	width: 100%;
+	max-width: 100%;
+	padding: .55rem .7rem;
+	border: 1px solid var(--consignly-border);
+	border-radius: var(--consignly-radius);
+	font: inherit;
+	color: inherit;
+	background: transparent;
+}
+.consignly input:focus-visible,
+.consignly select:focus-visible,
+.consignly textarea:focus-visible,
+.consignly-button:focus-visible,
+.consignly a:focus-visible {
+	outline: 2px solid var(--consignly-accent);
+	outline-offset: 2px;
+}
+.consignly input[type="checkbox"], .consignly input[type="radio"] { accent-color: var(--consignly-accent); }
+
+/* Radio buttons / checkbox groups / single checkbox */
+.consignly-form .consignly-choice { border: 0; padding: 0; margin: 0; min-inline-size: 0; }
+.consignly-choice legend { font-weight: 600; padding: 0; margin-block-end: .25rem; }
+.consignly-check { display: flex; gap: .5rem; align-items: flex-start; font-weight: 400; margin-block-end: .3rem; }
+.consignly-check input { margin-block-start: .3rem; flex: none; }
+
+/* Buttons */
+.consignly-button {
+	display: inline-block;
+	padding: .65rem 1.2rem;
+	border: 1px solid transparent;
+	border-radius: var(--consignly-radius);
+	background: var(--consignly-accent);
+	color: var(--consignly-accent-contrast);
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+.consignly-button:hover { filter: brightness(1.08); }
+.consignly-button--secondary { background: transparent; color: inherit; border-color: var(--consignly-border); }
+.consignly-actions { display: flex; gap: .75rem; flex-wrap: wrap; margin-block-start: 1rem; }
+
+/* Multi-step form */
+.consignly-form fieldset.consignly-step { border: 1px solid var(--consignly-border); border-radius: var(--consignly-radius); padding: 1rem 1.25rem; margin: 0 0 1rem; min-inline-size: 0; }
+.consignly-form fieldset.consignly-step > legend { font-weight: 700; padding-inline: .4rem; border-block-end: 0; }
+.consignly-js .consignly-step[hidden] { display: none; }
+.consignly-progress { color: var(--consignly-muted); font-size: .9em; margin: 0 0 .5rem; }
+.consignly-progress:empty { display: none; }
+.consignly-live-estimate { font-weight: 700; padding: .6rem .8rem; border-inline-start: 3px solid var(--consignly-accent); background: var(--consignly-accent-soft); }
+.consignly-small { font-size: .85em; color: var(--consignly-muted); }
+
+/* Honeypot: hidden from people, present in the DOM for bots. */
+.consignly-hp { position: absolute !important; inset-inline-start: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Notices */
+.consignly-notice { padding: .75rem 1rem; border-radius: var(--consignly-radius); border: 1px solid var(--consignly-border); margin-block: 1rem; }
+.consignly-notice p { margin: 0 0 .4rem; }
+.consignly-notice--success { border-color: #12b76a; background: rgba(18, 183, 106, .08); }
+.consignly-notice--error { border-color: #f04438; background: rgba(240, 68, 56, .08); }
+
+/* Tracking */
+.consignly-track-form { display: flex; flex-wrap: wrap; gap: .75rem; align-items: flex-end; margin-block-end: 1rem; }
+.consignly-track-form .consignly-field { flex: 1 1 14rem; margin: 0; }
+.consignly-card { border: 1px solid var(--consignly-border); border-radius: var(--consignly-radius); padding: 1.25rem; margin-block: 1rem; }
+.consignly-card__number { margin-block-start: 0; }
+.consignly-details { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: .75rem 1.5rem; margin: 1rem 0; }
+.consignly-details dt { font-size: .85em; color: var(--consignly-muted); }
+.consignly-details dd { margin: 0; font-weight: 600; }
+.consignly-note { padding: .6rem .8rem; border-inline-start: 3px solid var(--consignly-accent); background: var(--consignly-accent-soft); }
+
+.consignly-timeline { list-style: none; margin: 0; padding: 0; position: relative; }
+.consignly-timeline li { position: relative; padding-inline-start: 1.5rem; padding-block-end: 1.1rem; }
+.consignly-timeline li::before { content: ""; position: absolute; inset-inline-start: 0; inset-block-start: .4rem; width: .6rem; height: .6rem; border-radius: 50%; background: var(--consignly-accent); }
+.consignly-timeline li::after { content: ""; position: absolute; inset-inline-start: calc(.3rem - 1px); inset-block-start: 1.1rem; inset-block-end: 0; width: 2px; background: var(--consignly-border); }
+.consignly-timeline li:last-child::after { display: none; }
+.consignly-timeline__status { display: block; font-weight: 700; }
+.consignly-timeline__meta, .consignly-timeline__note { display: block; font-size: .9em; color: var(--consignly-muted); }
+
+/* Customer portal */
+.consignly-portal__who { color: var(--consignly-muted); font-size: .9em; margin-block-start: 0; }
+.consignly-tabs { display: flex; gap: .25rem; border-block-end: 1px solid var(--consignly-border); margin-block-end: 1rem; }
+.consignly-tabs a { padding: .5rem .9rem; text-decoration: none; color: inherit; border-block-end: 3px solid transparent; margin-block-end: -1px; font-weight: 600; }
+.consignly-tabs a.is-active { border-block-end-color: var(--consignly-accent); }
+.consignly-table-wrap { overflow-x: auto; }
+.consignly-table { width: 100%; border-collapse: collapse; }
+.consignly-table th, .consignly-table td { text-align: start; padding: .6rem .7rem; border-block-end: 1px solid var(--consignly-border); vertical-align: top; }
+.consignly-table thead th { font-size: .85em; color: var(--consignly-muted); font-weight: 600; }
+.consignly-table a { color: var(--consignly-accent); }
+.consignly-pager { display: flex; gap: .75rem; align-items: center; margin-block-start: 1rem; }
+/* Login form (core wp_login_form markup) */
+.consignly-login { max-inline-size: 28rem; margin-block-end: .5rem; }
+.consignly-login form p { margin-block: 0 1rem; }
+.consignly-login label { display: block; font-weight: 600; margin-block-end: .25rem; }
+.consignly-login .login-remember label { display: flex; align-items: center; gap: .5rem; font-weight: 400; margin: 0; }
+.consignly-login input[type="checkbox"] { margin: 0; flex: none; }
+.consignly-login input[type="submit"] {
+	display: inline-block; cursor: pointer; font: inherit; font-weight: 700; line-height: 1.2;
+	padding: .65rem 1.2rem; border: 1px solid var(--consignly-accent); border-radius: var(--consignly-radius);
+	background: var(--consignly-accent); color: var(--consignly-accent-contrast); box-shadow: none; text-shadow: none;
+}
+.consignly-login input[type="submit"]:hover { filter: brightness(1.08); }
+.consignly-login input[type="submit"]:focus-visible { outline: 2px solid var(--consignly-accent); outline-offset: 2px; }
+.consignly-portal > .consignly-small a { color: var(--consignly-accent); }
+.consignly-login label { display: block; font-weight: 600; }
+.consignly-login input[type="submit"] {
+	padding: .65rem 1.2rem; border: 0; border-radius: var(--consignly-radius);
+	background: var(--consignly-accent); color: var(--consignly-accent-contrast); font: inherit; font-weight: 600; cursor: pointer;
+}
+@media (max-width: 640px) {
+	.consignly-table thead { position: absolute; inset-inline-start: -9999px; }
+	.consignly-table, .consignly-table tbody, .consignly-table tr, .consignly-table td { display: block; width: 100%; }
+	.consignly-table tr { border: 1px solid var(--consignly-border); border-radius: var(--consignly-radius); margin-block-end: .75rem; padding: .4rem 0; }
+	.consignly-table td { border: 0; padding: .3rem .8rem; }
+	.consignly-table td::before { content: attr(data-label); display: block; font-size: .8em; color: var(--consignly-muted); }
+}
+
+/* Status badges (also used in wp-admin, where the variables fall back to blue) */
+.consignly-badge {
+	display: inline-block; padding: .15rem .6rem; border-radius: 999px; font-size: .85em; font-weight: 600;
+	background: var(--consignly-accent, #1d4ed8); color: var(--consignly-accent-contrast, #ffffff);
+}
+.consignly-badge--delivered, .consignly-badge--q-won { background: #d1fadf; color: #05603a; }
+.consignly-badge--exception, .consignly-badge--q-lost { background: #fee4e2; color: #912018; }
+.consignly-badge--pending, .consignly-badge--q-new { background: #fef0c7; color: #7a2e0e; }
+.consignly-badge--q-quoted { background: var(--consignly-accent-soft, #e0e7ff); color: inherit; }

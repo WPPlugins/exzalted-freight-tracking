@@ -1,0 +1,32 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "consignly/portal",
+	"title": "Customer Portal",
+	"category": "widgets",
+	"icon": "id",
+	"description": "A login-protected area where customers see their own shipments and quote requests.",
+	"keywords": [
+		"portal",
+		"account",
+		"customer",
+		"shipments",
+		"dashboard"
+	],
+	"textdomain": "exzalted-freight-tracking",
+	"attributes": {
+		"color": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		]
+	},
+	"editorScript": "consignly-blocks-editor",
+	"style": "consignly-frontend"
+}

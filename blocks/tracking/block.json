@@ -1,0 +1,31 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "consignly/tracking",
+	"title": "Shipment Tracking",
+	"category": "widgets",
+	"icon": "location-alt",
+	"description": "A tracking number lookup form with a shipment status timeline.",
+	"keywords": [
+		"shipment",
+		"tracking",
+		"logistics",
+		"freight"
+	],
+	"textdomain": "exzalted-freight-tracking",
+	"attributes": {
+		"color": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		]
+	},
+	"editorScript": "consignly-blocks-editor",
+	"style": "consignly-frontend"
+}

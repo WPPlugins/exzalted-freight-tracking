@@ -1,0 +1,33 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "consignly/quote-form",
+	"title": "Freight Quote Form",
+	"category": "widgets",
+	"icon": "clipboard",
+	"description": "A multi-step freight quote request form.",
+	"keywords": [
+		"quote",
+		"freight",
+		"logistics",
+		"shipping",
+		"form"
+	],
+	"textdomain": "exzalted-freight-tracking",
+	"attributes": {
+		"color": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		]
+	},
+	"editorScript": "consignly-blocks-editor",
+	"style": "consignly-frontend",
+	"viewScript": "consignly-quote"
+}

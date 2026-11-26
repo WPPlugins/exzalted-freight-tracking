@@ -1,0 +1,11 @@
+.consignly-admin-form .form-table th { width: 200px; }
+.consignly-quote-details { max-width: 760px; margin-block: 1rem; }
+.consignly-quote-details th { width: 200px; }
+.consignly-events { max-width: 900px; }
+.consignly-badge { white-space: nowrap; }
+.consignly-help.card { max-width: none; padding: 1px 20px 12px; margin-block: 1rem; }
+.consignly-help table { margin-block: 1rem; }
+.consignly-help code { white-space: nowrap; }
+.consignly-columns { max-width: 900px; }
+.consignly-columns td:first-child { white-space: nowrap; }
+.consignly-workflow { list-style: disc; margin: .5em 0 1em 1.4em; }
