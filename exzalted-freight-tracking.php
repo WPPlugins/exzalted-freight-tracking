@@ -3,7 +3,7 @@
  * Plugin Name:       ExZalted Freight Tracking & Quotes
  * Plugin URI:        https://exzalted.com/product/exzalted-freight-tracking/
  * Description:       Shipment tracking, multi-step freight quote requests, a lead inbox and customer status emails for logistics websites. Standalone: no WooCommerce required.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.3
  * Requires PHP:      7.4
  * Author:            ExZalted
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'CONSIGNLY_VERSION', '1.0.0' );
+define( 'CONSIGNLY_VERSION', '1.0.1' );
 define( 'CONSIGNLY_DB_VERSION', '3' );
 
 // Bump when the extension hooks (schema/estimate filters) change incompatibly. Add-ons can check this.
@@ -59,6 +59,8 @@ function consignly_boot() {
 	if ( is_admin() ) {
 		require_once CONSIGNLY_DIR . 'includes/class-consignly-admin.php';
 		Consignly_Admin::init();
+		require_once CONSIGNLY_DIR . 'includes/class-consignly-promo.php';
+		Consignly_Promo::init();
 	}
 
 	/**

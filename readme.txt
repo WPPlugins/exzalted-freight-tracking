@@ -3,7 +3,7 @@ Contributors: johnpmandawe
 Tags: shipment tracking, freight quote, logistics, courier, customer portal
 Requires at least: 6.3
 Tested up to: 7.1
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -104,9 +104,15 @@ Optional: the `color` attribute overrides the theme color for that one instance,
 
 These instructions are also shown at the top of Freight Tracking → Settings.
 
+= Need more? ExZalted Freight Tracking Pro =
+
+The free plugin is complete on its own. If you want more control, the separate paid add-on [ExZalted Freight Tracking Pro](https://exzalted.com/product/exzalted-freight-tracking-pro/) adds a visual quote form builder with conditional logic, pricing formulas for each service, payment proof upload and approval, bulk status updates, automatic follow-ups and quote expiry, signed webhooks for Zapier, Make or n8n, and an overview dashboard. It needs this plugin and a license.
+
 == External services ==
 
 This plugin does not connect to any external service. It makes no requests to the plugin author or to any third party, loads no remote scripts, fonts or images, and sends no usage data.
+
+On its own admin screens (under Freight Tracking only, never on the Dashboard or other WordPress screens) the plugin shows one small notice about the Pro add-on. It is a plain link to exzalted.com that is only opened if you click it, it can be dismissed for good with one click, it is hidden automatically when the Pro add-on is active, and if Pro is installed but not active it links to the Plugins screen instead. Developers can remove it with `add_filter( 'consignly_show_promo', '__return_false' );`.
 
 The plugin does send emails: confirmations, quote prices and shipment status updates go to the customer, and alerts go to your team. They are sent through your site's normal `wp_mail()` configuration (your host or your SMTP plugin) and only to the addresses involved in a quote or shipment. If your mail setup uses an external email service, that service handles those emails under its own terms. The plugin itself never sends them anywhere else.
 
@@ -143,7 +149,7 @@ When on, an accepted quote creates a shipment with the status Awaiting payment. 
 The link opens on your Customer portal page, so select that page under Freight Tracking → Settings → Pages & access. Then use Resend price email on the quote.
 
 = Can customers upload proof of payment? =
-Not in the free plugin. Add-ons can add it with the `consignly_quote_response_extra` action, which prints on the accepted-quote page, and the `consignly_payment_confirmed` action.
+Not in the free plugin. The Pro add-on adds proof upload and approval, and other add-ons can add it with the `consignly_quote_response_extra` action, which prints on the accepted-quote page, and the `consignly_payment_confirmed` action.
 
 = Does the customer have a portal? =
 Yes. Add the Customer Portal block or `[consignly_portal]` to a page. Customers log in with a WordPress account and see the shipments whose customer email matches their account email, plus the quote requests they submitted with it. They never need to enter a tracking number or email there.
@@ -170,7 +176,13 @@ Behind a reverse proxy on a private network this is handled automatically. If yo
 The built-in formula is: base price + (price per kg × total weight), configured per service under Freight Tracking → Settings → Services. It is only an indication; your team still confirms a final quote.
 
 = Can I customise the form fields or the estimate formula? =
-The free plugin ships a fixed set of fields and a simple formula. Both are built on extension points, so add-ons and custom code can change them (see the next question).
+The free plugin ships a fixed set of fields and a simple formula. Both are built on extension points, so add-ons and custom code can change them (see the next question). The Pro add-on gives you a visual form builder and per-service pricing formulas, so no code is needed.
+
+= Is there a Pro version? =
+Yes, ExZalted Freight Tracking Pro is a separate paid add-on that needs this free plugin. See the link in the description. The free plugin keeps working fully without it.
+
+= How do I hide the Pro notice? =
+Click Dismiss on the notice and it will not return for your account. To remove it for every user, add `add_filter( 'consignly_show_promo', '__return_false' );` to your site code.
 
 = Do import and export adapt to my setup? =
 Yes. The quote export has a column for every field on your current quote form. The shipment import page, the downloadable template and the import itself all use one column list and your current statuses and services, so they always agree. Add-ons can add shipment columns with the `consignly_shipment_csv_columns` filter.
@@ -184,10 +196,17 @@ Add-ons can check the `CONSIGNLY_INTEGRATION_API` constant to confirm they are c
 
 == Changelog ==
 
+= 1.0.1 =
+* New: a dismissible notice about the Pro add-on on the Freight Tracking admin screens. Dismiss it once and it stays hidden for your account. It is hidden automatically when the Pro add-on is active, offers an Activate link when Pro is installed but not active, and can be turned off with the `consignly_show_promo` filter.
+* Readme: added information about the Pro add-on.
+
 = 1.0.0 =
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Adds a dismissible notice about the Pro add-on on the plugin's own admin screens. No changes to quotes, shipments or settings.
 
 = 1.0.0 =
 Initial release.

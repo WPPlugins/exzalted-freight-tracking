@@ -21,4 +21,5 @@ if ( is_array( $consignly_settings ) && ! empty( $consignly_settings['delete_on_
 
 	delete_option( 'consignly_settings' );
 	delete_option( 'consignly_db_version' );
+	delete_metadata( 'user', 0, 'consignly_promo_dismissed', '', true );
 }

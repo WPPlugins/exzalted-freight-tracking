@@ -9,3 +9,30 @@
 .consignly-columns { max-width: 900px; }
 .consignly-columns td:first-child { white-space: nowrap; }
 .consignly-workflow { list-style: disc; margin: .5em 0 1em 1.4em; }
+
+/* Pro add-on notice */
+.notice.consignly-promo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 28px; margin: 16px 20px 16px 2px; padding: 18px 22px; border: 0; border-radius: 10px; color: #fff; background: linear-gradient(120deg, #0b1f3a 0%, #123a6b 55%, #1b5aa0 100%); box-shadow: 0 6px 20px rgba(11, 31, 58, .18); position: relative; overflow: hidden; }
+.notice.consignly-promo::after { content: ""; position: absolute; right: -80px; top: -120px; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 176, 32, .28), transparent 65%); pointer-events: none; }
+.consignly-promo p { margin: 0; padding: 0; color: inherit; }
+.consignly-promo__body { display: flex; align-items: flex-start; gap: 14px; flex: 1 1 480px; position: relative; z-index: 1; }
+.consignly-promo__badge { flex: none; margin-top: 2px; padding: 4px 10px; border-radius: 999px; background: #ffb020; color: #0b1f3a; font-size: 11px; font-weight: 800; letter-spacing: .12em; line-height: 1.4; }
+.consignly-promo__title { font-size: 15px; font-weight: 700; line-height: 1.4; }
+.consignly-promo__text p + p { margin-top: 4px; color: #cfe0f5; }
+.consignly-promo__features { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 10px 0 0; padding: 0; list-style: none; }
+.consignly-promo__features li { margin: 0; padding: 3px 10px; border: 1px solid rgba(255, 255, 255, .25); border-radius: 999px; background: rgba(255, 255, 255, .1); color: #e6effa; font-size: 12px; line-height: 1.6; }
+.consignly-promo__features li::before { content: "\2713\00a0"; color: #ffb020; font-weight: 700; }
+.consignly-promo__actions { display: flex; align-items: center; gap: 14px; position: relative; z-index: 1; }
+.notice.consignly-promo a,
+.notice.consignly-promo a:hover,
+.notice.consignly-promo a:focus,
+.notice.consignly-promo a:active,
+.notice.consignly-promo a:visited { text-decoration: none !important; box-shadow: none; }
+.notice.consignly-promo a.consignly-promo__cta,
+.notice.consignly-promo a.consignly-promo__cta:visited { display: inline-block; padding: 9px 18px; border-radius: 6px; background: #ffb020; color: #0b1f3a !important; font-weight: 700; font-size: 14px; white-space: nowrap; transition: background .15s, transform .15s; }
+.notice.consignly-promo a.consignly-promo__cta:hover,
+.notice.consignly-promo a.consignly-promo__cta:focus { background: #ffc24d; color: #0b1f3a !important; transform: translateY(-1px); }
+.notice.consignly-promo a.consignly-promo__dismiss,
+.notice.consignly-promo a.consignly-promo__dismiss:visited { color: #fff !important; font-size: 13px; opacity: .85; transition: opacity .15s; }
+.notice.consignly-promo a.consignly-promo__dismiss:hover,
+.notice.consignly-promo a.consignly-promo__dismiss:focus { color: #fff !important; opacity: 1; }
+.notice.consignly-promo a:focus { outline: 2px solid #fff; outline-offset: 2px; }
